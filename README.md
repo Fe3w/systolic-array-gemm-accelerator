@@ -16,7 +16,7 @@ TPU, plus a **Python compiler** that splits any matrix multiply into work
 the hardware can run.
 
 <p align="center">
-  <img src="docs/img/tile_s4.gif" width="560" alt="The systolic array computing one tile, cycle by cycle">
+  <img src="docs/img/tile_s4.gif" width="640" alt="The systolic array computing one tile, cycle by cycle">
 </p>
 <p align="center"><sub>The array at work, one frame per clock cycle (4 × 4 version, straight from the RTL
 simulation): weights load from the top, input rows flow in from the left, sums flow down,
