@@ -91,10 +91,11 @@ Measured on the RTL; the performance model predicted every one of these cycle
 counts exactly.
 
 <p align="center">
-  <img src="results/perf/be6f466_roofline.png" width="78%" alt="Roofline">
+  <img src="docs/img/roofline_before_after.png" width="100%" alt="Roofline before and after double buffering">
 </p>
 <p align="center"><sub>Roofline: the array peaks at 64 multiply-adds per cycle and the DMA moves 8 bytes per cycle.
-The BERT layers sit close to the corner, where compute and memory bandwidth are both near their limit.</sub></p>
+Each dashed arrow goes from the first version (hollow marker, f5c0a0c) to the double-buffered design (filled, be6f466).
+The BERT and ResNet-50 layers move up close to their roofs.</sub></p>
 
 More detail: [Performance deep dive](docs/PERFORMANCE.md)
 
