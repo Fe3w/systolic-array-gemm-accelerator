@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Install the EDA tools SysArray needs (decision D-013).
 #
-# Default method (works in sandboxed cloud environments, where GitHub release
-# downloads are blocked):
+# Default method (also works where GitHub release downloads are blocked):
 #   * Verilator >= 5.036 and Yosys from conda-forge, installed with a
 #     throw-away micromamba into $EDA_PREFIX (default /opt/eda).
 #   * nextpnr-ecp5 from PyPI (yowasp-nextpnr-ecp5, WebAssembly build), used
@@ -11,7 +10,7 @@
 #   for machines that can reach GitHub releases (this was the M1 default).
 #
 # Idempotent: exits quickly when Verilator is already installed in the prefix.
-# All output goes to stderr so this script is safe to call from a session-start hook.
+# All output goes to stderr so this script is safe to call from other scripts.
 #
 # Environment:
 #   EDA_PREFIX       install directory (default /opt/eda, or $HOME/.local/eda

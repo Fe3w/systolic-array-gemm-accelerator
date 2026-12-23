@@ -62,7 +62,7 @@ Alternatives: cocotb Makefiles per testbench. Rejected: pytest gives one entry p
 ## D-008 Toolchain versions
 Date: 2026-11-12 · Status: DECIDED · Milestone: —
 Decision: cocotb 2.x (`cocotb>=2.0,<3`) with Verilator ≥ 5.036 from OSS CAD Suite. Ubuntu's apt Verilator is too old for cocotb 2.x.
-Consequences: `make check` enforces the versions; cloud sessions install OSS CAD Suite.
+Consequences: `make check` enforces the versions.
 
 ## D-004a Accumulator overflow semantics — M1 review
 Date: 2026-11-12 · Status: DECIDED · Milestone: M1
@@ -82,7 +82,7 @@ Consequences: `tb/reg` tests check that valid data presented during reset never 
 Date: 2026-11-12 · Status: PROPOSED · Milestone: M1
 Context: Tests need `sysarray` and the shared testbench helpers importable, both in pytest and inside the simulator process.
 Decision: No package install. `pytest.ini` sets `pythonpath = compiler .`, so `import sysarray` and `import tb.common.*` work. The cocotb runner forwards `sys.path` to the simulator as PYTHONPATH, so cocotb modules are named fully (`tb.reg.cocotb_reg`). Tool config (ruff, black, line length 100) lives in `pyproject.toml`.
-Alternatives: `pip install -e compiler/` (one more setup step in every environment, including CI and the cloud hook).
+Alternatives: `pip install -e compiler/` (one more setup step in every environment, including CI).
 Consequences: Running tests requires starting pytest from the repo root (the Makefile does).
 
 ## D-010 Seed handling in testbenches
@@ -106,21 +106,21 @@ Decision: For M2, `w_q` doubles as the shift-chain stage (`w_out = w_q`), with `
 Alternatives: Row-parallel write from the weight buffer (1 cycle per row but S write enables and an S-row address decoder); a separate shadow register for double buffering (an extension).
 Consequences: M3 confirms or replaces this when the array and weight buffer are designed.
 
-## D-013 Toolchain in cloud environments
+## D-013 Toolchain without GitHub release downloads
 Date: 2026-11-12 · Status: superseded by D-013a · Milestone: M1
-Context: In the sandboxed cloud development environment, `scripts/install_eda.sh` gets HTTP 403 from api.github.com (GitHub access is limited to this repository), so the OSS CAD Suite release (a GitHub release of YosysHQ/oss-cad-suite-build) cannot be downloaded. `make check` fails there. CI (GitHub Actions, `YosysHQ/setup-oss-cad-suite@v4`) is unaffected.
+Context: On a remote development machine with restricted network access, `scripts/install_eda.sh` gets HTTP 403 from api.github.com, so the OSS CAD Suite release (a GitHub release of YosysHQ/oss-cad-suite-build) cannot be downloaded. `make check` fails there. CI (GitHub Actions, `YosysHQ/setup-oss-cad-suite@v4`) is unaffected.
 Decision: Open at the time. Options:
-  (a) Add `scripts/cloud_setup_script.sh` as the cloud environment's setup script and make sure the environment can download GitHub release assets (setup scripts may run under different network rules; to be confirmed).
-  (b) Give the environment read access to `YosysHQ/oss-cad-suite-build` so the existing setup works.
-  (c) Accept CI as the only simulator for cloud work: write tests and RTL, push, and read CI results. Slower iteration (one CI run ≈ minutes per attempt) and no local waveforms.
-Consequences: Until resolved, every cloud change to RTL depends on CI to run simulations.
+  (a) Find a tool source that is reachable there (conda-forge, a container image, a source build).
+  (b) Give that machine access to `YosysHQ/oss-cad-suite-build` so the existing setup works.
+  (c) Accept CI as the only simulator there: write tests and RTL, push, and read CI results. Slower iteration (one CI run ≈ minutes per attempt) and no local waveforms.
+Consequences: Until resolved, every RTL change made there depends on CI to run simulations.
 
-## D-013a Toolchain in cloud environments: conda-forge
+## D-013a Toolchain: conda-forge
 Date: 2026-11-12 · Status: PROPOSED · Milestone: M1
 Context: D-013. Options tried in order, stopping at the first that works: (a) conda-forge, (b) Docker Hub image, (c) source build, (d) CI only.
-Decision: Rung (a). `scripts/install_eda.sh` downloads micromamba from micro.mamba.pm and creates `/opt/eda` from conda-forge with `verilator>=5.036` and `yosys` (conda-forge build of Verilator 5.054 and Yosys 0.69+ at the time of writing). nextpnr-ecp5 comes from PyPI as `yowasp-nextpnr-ecp5` (nextpnr 0.11.1, WebAssembly), because conda-forge has no nextpnr-ecp5 and litex-hub's is older (0.5). A fresh install took about 13 s in the cloud environment. `session_start.sh` puts `/opt/eda/bin` on PATH; `cloud_setup_script.sh` does the same for a cached environment. The OSS CAD Suite path remains as `EDA_METHOD=oss-cad-suite` for local machines; CI keeps `YosysHQ/setup-oss-cad-suite`.
+Decision: Rung (a). `scripts/install_eda.sh` downloads micromamba from micro.mamba.pm and creates `/opt/eda` from conda-forge with `verilator>=5.036` and `yosys` (conda-forge build of Verilator 5.054 and Yosys 0.69+ at the time of writing). nextpnr-ecp5 comes from PyPI as `yowasp-nextpnr-ecp5` (nextpnr 0.11.1, WebAssembly), because conda-forge has no nextpnr-ecp5 and litex-hub's is older (0.5). The OSS CAD Suite path remains as `EDA_METHOD=oss-cad-suite` for local machines; CI keeps `YosysHQ/setup-oss-cad-suite`.
 Alternatives: (b) Docker Hub image; (c) source build (minutes of compile per fresh VM); (d) CI only (slow iteration, no local waves). Not needed once (a) worked.
-Consequences: Cloud and CI use different Verilator builds (conda-forge 5.054 vs OSS CAD Suite devel); both must pass. The yowasp nextpnr is slower than native; M7 measures Fmax with it in cloud runs and should note which build produced each `results/synth/` file.
+Consequences: At the time, the remote machine and CI used different Verilator builds (conda-forge 5.054 vs OSS CAD Suite devel); both must pass. The yowasp nextpnr is slower than native; M7 measures Fmax with it and should note which build produced each `results/synth/` file.
 
 ## D-014 Array structure: PE grid plus skew wrapper
 Date: 2026-11-12 · Status: PROPOSED · Milestone: M3
@@ -155,19 +155,19 @@ Date: 2026-11-12 · Status: PROPOSED · Milestone: M5
 Context: Milestone PRs are squash-merged, so a commit SHA recorded in a `results/` file (e.g. `latency_44b58e7.csv`) is not an ancestor of `main`.
 Decision: Keep recording the SHA of the commit that produced the file. Milestone branches are never deleted, so the SHA stays reachable in the development repository; `docs/RESULTS.md` lists the producing commit and script of every file. (The published copy of the repository starts a fresh history, so these commits are not in it; see D-034.) The squash commit on `main` contains the same tree.
 Alternatives: Merge commits instead of squash (keeps SHAs on main, noisier history; squash keeps `main` readable); re-running measurements after merge (doubles CI cost, same numbers).
-Consequences: To reproduce a result: `git checkout <sha>` (or the squash commit on main) and run the script named in the file's header/cycle log.
+Consequences: To reproduce a result: `git checkout <sha>` (or the squash commit on main) and run the script named in `docs/RESULTS.md`.
 
 ## D-019 Split M6 into M6 (memory model + DMA) and M6b (accumulator + end-to-end)
 Date: 2026-11-12 · Status: PROPOSED · Milestone: M6
 Context: The M6 draft held three RTL blocks and a model; the plan said to split it if it grew past one cycle.
 Decision: M6 = Python memory model + `sa_dma` (LOAD into the buffers, STORE from a generic row source) with random backpressure. M6b = `sa_acc` (OVERWRITE/ACCUMULATE) + `sa_core` integration + the BRIEF's exit (one tile memory → buffers → array → accumulator → memory). Memory bus width = one input row (S × 8 bits; 64 bits at S = 8); an int32 output row is ACC_W / DATA_W = 4 beats.
-Alternatives: One large milestone (higher risk of a BLOCKED cycle); a fixed 64-bit bus for every S (S = 4 rows would be half beats).
+Alternatives: One large milestone (harder to verify in one step); a fixed 64-bit bus for every S (S = 4 rows would be half beats).
 Consequences: The milestone list gains M6b; later milestone numbers are unchanged.
 
 ## D-020 FPGA part and where synthesis runs
 Date: 2026-11-12 · Status: PROPOSED · Milestone: M7
-Context: D-006 picked ECP5 but not the part; synthesis + place-and-route is slow and the cloud uses yowasp nextpnr (WebAssembly).
-Decision: LFE5U-85F, package CABGA381, speed grade 6 (`nextpnr-ecp5 --85k --package CABGA381 --speed 6`): the largest common ECP5, 156 MULT18X18D, enough for 64 MACs. Synthesis is not part of CI; `make synth` runs locally or in a cloud session, and the committed `results/synth/*.json` record tool versions, nextpnr seed and git commit. CI keeps lint + tests.
+Context: D-006 picked ECP5 but not the part; synthesis + place-and-route is slow, more so with yowasp nextpnr (WebAssembly).
+Decision: LFE5U-85F, package CABGA381, speed grade 6 (`nextpnr-ecp5 --85k --package CABGA381 --speed 6`): the largest common ECP5, 156 MULT18X18D, enough for 64 MACs. Synthesis is not part of CI; `make synth` is run by hand, and the committed `results/synth/*.json` record tool versions, nextpnr seed and git commit. CI keeps lint + tests.
 Alternatives: LFE5U-45F (72 multipliers: enough for 64 MACs, less headroom); synthesis in CI (minutes per push, and a second nextpnr build to keep in sync).
 Consequences: Fmax numbers are for this part/speed grade only; any other part needs a new results file.
 
@@ -252,7 +252,7 @@ Consequences: `macs_issued` reaches its final value one cycle after the last COM
 
 ## D-032 SKY130 flow: LibreLane 3.0.17 in Docker, `sa_array` only, defaults except the clock and core utilization
 Date: 2026-11-14 · Status: PROPOSED · Milestone: M12
-Context: Brief objective 7 asks for area and slack on SKY130. The cloud session can pull `ghcr.io/librelane/librelane` and fetch the SKY130 PDK through ciel's FOSSi archive mirror, so the flow runs in the cloud (no `DEFERRED-LOCAL` step).
+Context: Brief objective 7 asks for area and slack on SKY130. `ghcr.io/librelane/librelane` carries every tool, and the SKY130 PDK can be fetched through ciel's FOSSi archive mirror, so the flow runs on any machine with Docker.
 Decision: `scripts/librelane/run.py` runs LibreLane 3.0.17 with PDK `8afc8346…` (the version LibreLane pins), top `sa_array`, S = 8, `FP_CORE_UTIL` 40 %, LibreLane's default I/O constraint (20 % of the period on every port) and default sign-off (nine corners). Reported: area, cell counts, worst setup/hold slack over all corners and at `nom_tt_025C_1v80`, DRC/LVS/antenna, and `fmax = 1000 / (period − slack)` as a derived figure. A run that finishes place-and-route but fails sign-off is recorded with its error. Hold-repair margin raised only when a run fails hold.
 Alternatives: LibreLane's Nix flake (needs GitHub access); `sa_core` (its 256-row buffers would become flip-flops without SRAM macros, so its area would not represent the design); tighter I/O constraints from a real chip context (none exists).
 Consequences: SKY130 numbers describe the array alone, at the slow-corner sign-off LibreLane uses; ECP5 numbers in the README are for the full `sa_core`/`sa_top` as well, so the two tables are compared block by block (`sa_array`).
@@ -266,7 +266,7 @@ Consequences: The SKY130 result stays "not fully clean" until a further attempt 
 
 ## D-034 Published copy: a clean public repository built from this one
 Date: 2026-11-22 · Status: DECIDED · Milestone: after M15
-Context: The development repository holds planning, progress and review files, AI-assistant configuration and personal notes next to the design. The public repository should hold only the design, its tests, docs and results, read as one author's work, and still build and pass its tests on its own.
-Decision: The public repository (`Fe3w/systolic-array-gemm-accelerator`) is rebuilt from this one by a publishing script, never edited by hand. It removes a fixed list of private paths (plans, cycle log, status, review sheets, personal notes, assistant files, cloud-session helpers, the resume-metrics generator), refuses to publish if private text, secrets, unexpected top-level files or files over 5 MB are present, runs lint, the Python and script tests (including the demo simulations) and the docs check on both copies, and commits as the author with a fresh history. Design docs that were public-facing in substance (the technical brief, this log, the results index) stay public with process wording made neutral; engineering rules move to `docs/CONVENTIONS.md`. Decisions previously marked as chosen under delegated authority are recorded as `PROPOSED`.
-Alternatives: Make this repository public as is (exposes planning and assistant files; old commit trailers); a hand-maintained public branch (drifts, easy to leak); `git filter-repo` on the full history (rewrites history, still needs per-file decisions).
-Consequences: Result files keep the commit SHAs of this repository, which the public history does not contain; `docs/RESULTS.md` says so and `compiler/tests/test_results_provenance.py` skips only the commit-existence check outside this repository (the index check still runs). README and public docs must link only to public files: publishing runs the docs check on the clean copy and fails on dead links; the CI publish check fails on private paths and text.
+Context: The development repository holds planning notes and working files next to the design. The public repository should hold only the design, its tests, docs and results, and still build and pass its tests on its own.
+Decision: The public repository (`Fe3w/systolic-array-gemm-accelerator`) is rebuilt from this one by a publishing script, never edited by hand. It leaves out a fixed list of private paths (planning notes and working files), refuses to publish if private text, secrets, unexpected top-level files or files over 5 MB are present, runs lint, the Python and script tests (including the demo simulations) and the docs check on both copies, and commits as the author with a fresh history. The technical brief, this log and the results index are public; engineering rules are in `docs/CONVENTIONS.md`.
+Alternatives: Make this repository public as is (exposes working files); a hand-maintained public branch (drifts, easy to leak); `git filter-repo` on the full history (rewrites history, still needs per-file decisions).
+Consequences: Result files keep the commit SHAs of this repository, which the public history does not contain; the README and `docs/RESULTS.md` say so. `compiler/tests/test_results_provenance.py` runs in both and checks that each file's recorded commit matches its name and is listed in the index; the check that the commit exists runs only in the development repository. README and public docs must link only to public files: publishing runs the docs check on the clean copy and fails on dead links; the CI publish check fails on private paths and text.

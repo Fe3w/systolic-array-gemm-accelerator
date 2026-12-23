@@ -47,7 +47,7 @@ else
 fi
 
 # nextpnr-ecp5: native binary (OSS CAD Suite, CI) or the PyPI WebAssembly build
-# (yowasp-nextpnr-ecp5, cloud sessions, D-013). Presence only: the first yowasp
+# (yowasp-nextpnr-ecp5, D-013a). Presence only: the first yowasp
 # run compiles the WebAssembly module and is slow.
 if command -v nextpnr-ecp5 >/dev/null 2>&1; then
   echo "OK   nextpnr-ecp5 (native, $(command -v nextpnr-ecp5))"

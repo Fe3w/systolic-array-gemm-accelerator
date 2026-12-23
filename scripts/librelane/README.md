@@ -11,7 +11,7 @@ What is pinned:
   LibreLane 3.0.17 pins), installed with `ciel` into `$PDK_ROOT`
   (default `~/.sysarray-pdk`, about 2.2 GB).
 
-## Run (cloud session or a local machine with Docker)
+## Run (any machine with Docker)
 
 ```bash
 bash scripts/librelane/setup.sh          # dockerd if needed, image, PDK (idempotent)
@@ -37,7 +37,7 @@ python3 scripts/librelane/run.py --S 8 --period 20
 
 - Why Docker: the image carries every tool at a tested version; the
   alternative is LibreLane's Nix flake (`nix run github:librelane/librelane`),
-  which needs GitHub access that cloud sessions do not have.
+  which needs GitHub access.
 - PDK download: `ciel`'s default source, `fossi-foundation.github.io/ciel-releases`,
   redirects to `www-archive.fossi-foundation.org`; `setup.sh` uses that host
   directly (`CIEL_SOURCE` overrides it).

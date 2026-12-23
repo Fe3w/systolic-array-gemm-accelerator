@@ -93,16 +93,15 @@ def main(path: str) -> int:
     ax.plot(xi, [min(peak, i * bw) for i in xi], color=INK2, linewidth=2,
             label=f"roof: min({peak}, {bw} B/cycle × intensity)")  # fmt: skip
     placed: list[tuple[float, float, list[str]]] = []  # log10 position, shape names
-    for idx, r in enumerate(
-        sorted(base, key=lambda r: int(r["useful_macs"]) / int(r["cycles_total"]))
-    ):
+    for r in sorted(base, key=lambda r: int(r["useful_macs"]) / int(r["cycles_total"])):
         traffic = int(r["weight_bytes"]) + int(r["act_bytes"]) + int(r["out_bytes"])
         inten = int(r["useful_macs"]) / traffic
         perf = int(r["useful_macs"]) / int(r["cycles_total"])
         ax.scatter([inten], [perf], s=40, color=SERIES[0], edgecolors=SURFACE, linewidths=2,
                    zorder=3)  # fmt: skip
         lx, ly = math.log10(inten), math.log10(perf)
-        near = [i for i, (px, py, _) in enumerate(placed) if abs(lx - px) < 0.03 and abs(ly - py) < 0.03]
+        near = [i for i, (px, py, _) in enumerate(placed)
+                if abs(lx - px) < 0.03 and abs(ly - py) < 0.03]  # fmt: skip
         if near:  # points on top of each other share one label, written below them
             px, py, names = placed[near[0]]
             placed[near[0]] = (px, py, names + [r["shape_id"]])

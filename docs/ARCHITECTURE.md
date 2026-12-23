@@ -141,8 +141,8 @@ Double buffering is a compiler convention on top of this (D-030):
 `sysarray.tile()` alternates LOAD_As between input rows 0–127 and 128–255 and
 moves each LOAD_A ahead of the LOAD_W/STORE before it, so the next chunk's
 transfer overlaps the current COMPUTE. `sysarray.predict()` replays this
-dispatcher exactly (measured = predicted in 16/16 runs,
-`results/perf/be6f466.csv`).
+dispatcher's timing rules, so with a memory that never stalls the two cycle
+counts agree (16/16 runs, `results/perf/be6f466.csv`).
 
 ## 7. Software (`compiler/sysarray/`)
 

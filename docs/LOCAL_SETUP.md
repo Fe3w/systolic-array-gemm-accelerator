@@ -79,8 +79,8 @@ and fail to import. With option A, `make synth` uses the suite's native
 Use one option only. If you tried option B before, leave `~/.local/eda/bin`
 off `PATH` (or delete `~/.local/eda`), so all tools come from one place.
 
-**Option B: the repo's installer** (conda-forge, the same tools CI and the
-cloud sessions use). Run it **with the venv active**, so the PyPI package
+**Option B: the repo's installer** (conda-forge, the same tools CI
+uses). Run it **with the venv active**, so the PyPI package
 `yowasp-nextpnr-ecp5` is installed into the venv:
 
 ```bash

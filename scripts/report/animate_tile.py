@@ -197,7 +197,8 @@ def main() -> int:
     ap.add_argument("--out", default=str(REPO / "docs" / "img" / "tile_s4.gif"))
     ap.add_argument("--rows", type=int, default=4, help="rows streamed in the tile to show")
     ap.add_argument("--ms", type=int, default=900, help="milliseconds per cycle")
-    ap.add_argument("--dpi", type=int, default=200, help="render resolution (200 gives a sharp 1440 px frame)")
+    ap.add_argument("--dpi", type=int, default=200,
+                    help="render resolution (200 gives a sharp 1440 px frame)")  # fmt: skip
     args = ap.parse_args()
     sm, widths, _ = read_vcd(Path(args.vcd), signals())
     first, last = pick_tile(sm, args.rows)

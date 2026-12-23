@@ -18,13 +18,19 @@ useful (D-025).
 ## Predicted, then measured
 
 The predictor (`compiler/sysarray/predict.py`) replays the controller's timing
-from the command stream alone, before the RTL runs. The measured cycle
+rules on the command stream, without running the RTL. The measured cycle
 counters equal its prediction in **16 / 16 runs** (`results/perf/be6f466.csv`),
 and the array's own latency model matches in 10 / 10
 (`results/latency/latency_d4aedec.csv`: a row of C leaves 2S = 16 cycles after
 its row of A enters; one tile takes M + 3S cycles).
 
-The predictor is exact only for a memory that never stalls (D-025); with a
+The match is exact because the predictor mirrors the controller's schedule
+(`docs/spec/ctrl.md` §3) and was updated with the RTL each time that schedule
+changed (for example the two-cycle CHECK, D-028). The 16 runs therefore show
+that model and RTL agree on the schedule; they do not show how well the model
+would predict a system with a real memory.
+
+It is exact only for a memory that never stalls (D-025); with a
 real DRAM it would need a bandwidth term and become a roofline-style bound.
 
 ## Results per shape

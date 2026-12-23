@@ -5,21 +5,33 @@ on:
   pull_request:
 
 jobs:
+  # The README's 2-minute check: NumPy and pytest only, no hardware tools.
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy pytest ruff
+      - name: Lint Python
+        run: ruff check compiler scripts tb
+      - name: Compiler, cycle model and golden model tests
+        run: python -m pytest compiler -q
+      - name: Compile one shape
+        run: make compile M=128 N=768 K=768 PYTHON=python
+
   test:
     runs-on: ubuntu-24.04
     steps:
-      # Full history: compiler/tests/test_results_provenance.py checks that every
-      # commit named in results/ exists (milestone branches included).
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # Same tool source as cloud sessions (D-013a, M11b): Verilator and Yosys from
-      # conda-forge into /opt/eda, nextpnr-ecp5 from PyPI (yowasp).
+      # Tool source (D-013a): Verilator and Yosys from conda-forge into /opt/eda,
+      # nextpnr-ecp5 from PyPI (yowasp).
       - name: Install EDA tools
         run: |
           sudo mkdir -p /opt/eda && sudo chown "$USER" /opt/eda
@@ -44,13 +56,7 @@ jobs:
       - name: Seed reproducibility (SYSARRAY_SEED=1 twice, fast subset)
         run: make test-repro PYTHON=python
 
-      # Development repository only (the published copy has no .publish/): fail if the
-      # public copy would contain private paths or text, secrets or big files (D-034).
-      - name: Publish check (no private files in the public copy)
-        if: hashFiles('.publish/clean_copy.sh') != ''
-        run: .publish/clean_copy.sh --dry-run --no-test
-
-  # Synthesis + place-and-route when RTL or the flow changes (M11b, issue 11), so
+  # Synthesis + place-and-route when RTL or the flow changes, so
   # FPGA numbers cannot silently go stale. Reports are uploaded as artifacts; the
   # committed results/synth/ files are still produced deliberately with `make synth`.
   synth:

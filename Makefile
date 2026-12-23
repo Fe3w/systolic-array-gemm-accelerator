@@ -86,8 +86,6 @@ campaign:
 docs:
 	$(PYTHON) scripts/report/figures.py
 	$(PYTHON) scripts/report/results_summary.py
-	@# resume metrics: development repository only (not published)
-	@if [ -f scripts/report/resume_metrics.py ]; then $(PYTHON) scripts/report/resume_metrics.py; fi
 
 docs-check:
 	$(PYTHON) scripts/report/check_docs.py

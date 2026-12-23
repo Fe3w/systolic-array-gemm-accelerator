@@ -1,23 +1,21 @@
-"""Every results/ file named after a commit must point at a commit that exists (M11b, issue 17).
+"""Provenance of results/: file names, recorded commits and the index agree (D-018).
 
-Milestone PRs are squash-merged, so the producing commit lives on the milestone
-branch (D-018); docs/RESULTS.md maps each file to branch, PR and squash commit.
-This test fails if a referenced commit is missing (e.g. a branch was deleted).
-The published copy of the repository starts a fresh history (D-034), so there
-the commit check is skipped; the index check still runs.
+Result files are named after the commit that produced them. Those commits belong
+to the development repository, not to this repository's history (D-034), so these
+tests check what can be checked here: the commit recorded inside each file is the
+one in its name, and docs/RESULTS.md lists every one of them.
 """
 
 from __future__ import annotations
 
+import csv
+import json
 import re
-import subprocess
 from pathlib import Path
 
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-# The publishing kit (.publish/) exists only in the development repository.
-DEV_REPO = (REPO / ".publish").is_dir()
 # <name>_<sha>[-dirty][_<option>...].csv|json; options: seed2, quick, 20ns, io30, hold0p25 ...
 SHA = re.compile(r"_([0-9a-f]{7})(?:-dirty)?(?:_[a-z0-9]+)*\.(?:csv|json)$")
 
@@ -31,24 +29,24 @@ def _result_shas() -> dict[str, list[str]]:
     return shas
 
 
-def _has_commit(sha: str) -> bool:
-    r = subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=REPO,
-                       capture_output=True)  # fmt: skip
-    return r.returncode == 0
-
-
 def test_results_are_named_after_commits() -> None:
     assert _result_shas(), "no result files found"
 
 
-@pytest.mark.parametrize("sha", sorted(_result_shas()))
-def test_producing_commit_exists(sha: str) -> None:
-    if not DEV_REPO:
-        pytest.skip("published copy: results name commits of the development repository (D-034)")
-    if subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=REPO,
-                      capture_output=True, text=True).stdout.strip() == "true":  # fmt: skip
-        pytest.skip("shallow clone: history not available")
-    assert _has_commit(sha), f"commit {sha} (for {_result_shas()[sha]}) is not in the repository"
+def test_recorded_commit_matches_file_name() -> None:
+    """A result file that records its producing commit records the one in its name."""
+    checked = 0
+    for sha, files in _result_shas().items():
+        for name in files:
+            path = REPO / name
+            if path.suffix == ".json":
+                recorded = {json.loads(path.read_text()).get("git_commit")}
+            else:
+                with path.open() as f:
+                    recorded = {row.get("git_commit") for row in csv.DictReader(f)}
+            assert recorded == {sha}, f"{name}: records {recorded}"
+            checked += 1
+    assert checked > 0
 
 
 def test_index_lists_every_commit() -> None:

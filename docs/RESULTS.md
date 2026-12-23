@@ -2,14 +2,12 @@
 
 Every file in `results/` is produced by a committed script, at the commit named
 in the file name. The table lists that commit, the script and the milestone
-that produced it (D-018). These commits belong to the development repository;
-the published copy of this repository starts a fresh history, so they are not
-in its `git log`
-(D-034). To reproduce a result, run the script on the current code: the
+that produced it (D-018). These commits belong to the private development
+repository; the public repository is a published snapshot with its own history,
+so they are not in its `git log` (D-034). To reproduce a result, run the script on the current code: the
 numbers in the README come with the command that regenerates them.
 `compiler/tests/test_results_provenance.py` checks that every commit named in
-`results/` is listed below (and, in the development repository, that it
-exists).
+`results/` is listed below and equals the commit recorded inside the file.
 
 | Files | Producing commit | Script | Milestone |
 | --- | --- | --- | --- |

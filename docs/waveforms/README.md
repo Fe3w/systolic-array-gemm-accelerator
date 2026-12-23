@@ -10,7 +10,8 @@ Waveform pictures of one full S = 4 tile (weight load, compute, drain) live in
 `make animate`). Raw VCD/FST files are not committed; `make demo-waves`
 regenerates the VCD.
 
-**1. The animation (no tools needed).** The GIF at the top of the README.
+**1. The animation (no tools needed).** The GIF in the README's
+"How data moves through the array" section.
 Regenerate it from a fresh simulation:
 
 ```bash

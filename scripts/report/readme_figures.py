@@ -119,7 +119,7 @@ def arch(out: Path) -> Path:
                     color=MUTED)  # fmt: skip
 
     def path(points, color=INK, ls="-", both=False):
-        xs, ys = zip(*points)
+        xs, ys = zip(*points, strict=True)
         ax.plot(xs[:-1], ys[:-1], color=color, lw=1.6, ls=ls, solid_capstyle="round")
         ax.add_patch(FancyArrowPatch(points[-2], points[-1], mutation_scale=15, lw=1.6,
                                      arrowstyle="<|-|>" if both else "-|>", color=color,
@@ -208,14 +208,15 @@ def before_after(out: Path, mvp_csv: Path, final_csv: Path) -> Path:
     ax.scatter([i + bw / 2 for i in x], pred, marker="_", s=900, color=INK, linewidths=2.2,
                zorder=3, label="predicted by the performance model")  # fmt: skip
     for bars, vals in ((b0, u0), (b1, u1)):
-        for b, v in zip(bars, vals):
+        for b, v in zip(bars, vals, strict=True):
             ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center",
                     va="bottom", fontsize=8.5, color=INK)  # fmt: skip
     labels = [f"{s}\n{final[s]['M']}×{final[s]['N']}×{final[s]['K']}" for s in shapes]
     ax.set_xticks(list(x), labels, fontsize=9.5, color=INK)
     ax.set_ylim(0, 0.95)
     ax.set_ylabel("PE utilization (measured)", color=MUTED)
-    ax.set_title(f"PE utilization per layer, {final[shapes[0]]['S']} × {final[shapes[0]]['S']} array",
+    size = final[shapes[0]]["S"]
+    ax.set_title(f"PE utilization per layer, {size} × {size} array",
                  color=INK, fontsize=12, loc="left", pad=30)  # fmt: skip
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="#e4e7eb")

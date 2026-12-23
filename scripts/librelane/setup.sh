@@ -1,21 +1,22 @@
 #!/usr/bin/env bash
 # Prepare the SKY130 ASIC flow for scripts/librelane/run.py (M12). Idempotent.
 #
-#   1. a Docker daemon (cloud sessions have the CLI but no running daemon),
+#   1. a Docker daemon (started here if only the CLI is installed),
 #   2. the LibreLane image (OpenROAD, Yosys, Magic, Netgen, KLayout inside),
 #   3. the SKY130 PDK version LibreLane pins, fetched with ciel into $PDK_ROOT.
 #
 # ciel's default source (fossi-foundation.github.io/ciel-releases) redirects to
 # www-archive.fossi-foundation.org; using that host directly also works where
-# github.com release downloads are blocked (cloud sessions).
-# Env: LIBRELANE_IMAGE, PDK_ROOT (default ~/.sysarray-pdk), CIEL_SOURCE.
+# github.com release downloads are blocked.
+# Env: LIBRELANE_IMAGE, PDK_ROOT (default ~/.sysarray-pdk), CIEL_SOURCE,
+#      PROXY_CA (CA bundle of a TLS-intercepting proxy, if you are behind one).
 set -euo pipefail
 
 IMAGE="${LIBRELANE_IMAGE:-ghcr.io/librelane/librelane:3.0.17}"
 PDK_ROOT="${PDK_ROOT:-$HOME/.sysarray-pdk}"
 PDK_VERSION="8afc8346a57fe1ab7934ba5a6056ea8b43078e71"  # LibreLane 3.0.17 pdk_hashes.yaml
 CIEL_SOURCE="${CIEL_SOURCE:-static-web:https://www-archive.fossi-foundation.org/ciel-releases}"
-PROXY_CA="/root/.ccr/ca-bundle.crt"  # cloud sessions: TLS-intercepting proxy CA
+PROXY_CA="${PROXY_CA:-}"
 
 log() { echo "[librelane-setup] $*"; }
 

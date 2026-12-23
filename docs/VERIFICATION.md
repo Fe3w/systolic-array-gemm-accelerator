@@ -22,8 +22,9 @@ Every number comes from a file in `results/` (cited next to it). Back to the
   that cover all 16 ordered pairs of LOAD_W, LOAD_A, COMPUTE and STORE,
   including back-to-back commands.
 - **Exact timing, not just correct values.** Where the memory never stalls,
-  the RTL's cycle counters are checked against the performance model's
-  prediction, cycle for cycle.
+  the RTL's cycle counters are checked against the performance model, which
+  replays the controller's specified schedule; any unplanned extra cycle fails
+  the test.
 - **Reproducible randomness.** Every random test logs its seed and replays
   with `SYSARRAY_SEED=<n>`; CI runs a fast subset twice with the same seed
   and checks both runs agree (`make test-repro`).
@@ -49,6 +50,9 @@ Latest run (`results/verification/campaign_cd2849e.json`, S = 8):
 | Exact-timing checks (measured = predicted cycles) | 271 |
 | Corner cases | all −128, all 127, mixed signs, M = N = K = 1, M = 1, N = 1, K = 1, int32 wrap at K = 131,072: all pass |
 | Wall clock | 132.7 s |
+
+The 1,000 are random matrix multiplies inside one simulation campaign (two
+cocotb tests, `cocotb_tests` in the file), not 1,000 separate test cases.
 
 Two earlier campaigns (`results/verification/campaign_126930e.json`,
 `results/verification/campaign_3dbf80b.json`) also ran 1,000 GEMMs each with

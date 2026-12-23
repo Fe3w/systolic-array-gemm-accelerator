@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/waves/vcd_cycle_table.py <dump.vcd> <pulse index>
 Prints a_valid, grid_a_valid, grid_valid, c_valid for 9 cycles from the N-th isolated
-a_valid pulse. Produce the VCD with: SYSARRAY_WAVES=1 make test-rtl (M3 cycle log).
+a_valid pulse. Produce the VCD with: SYSARRAY_WAVES=1 make test-rtl.
 
 Sampling note: at a falling-edge timestamp the VCD lists clk before the inputs cocotb
 drives at that edge, so each sample is taken at the end of that timestamp. A row then

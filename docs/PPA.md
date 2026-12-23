@@ -1,16 +1,17 @@
 # Hardware cost: FPGA and ASIC (PPA)
 
-What the design costs in real silicon: Fmax and resources on a Lattice ECP5
-FPGA, and area and timing on SkyWater SKY130 after place-and-route. Every
-number comes from a file in `results/` (cited next to it). Back to the
+What the design is estimated to cost in hardware: Fmax and resources on a
+Lattice ECP5 FPGA, and area and timing on SkyWater SKY130, both as reported by
+the tools after place-and-route. Nothing here was measured on a board or on a
+fabricated chip. Every number comes from a file in `results/` (cited next to it). Back to the
 [README](../README.md).
 
-**Summary.** The full accelerator (`sa_top`, S = 8) runs at 92.89 MHz on an
-ECP5 LFE5U-85F using 64 MULT18X18D DSPs, one per PE
-(`results/synth/sa_top_S8_ebfc542.json`). The 8 × 8 array (`sa_array`) places
-and routes on SKY130 at 15 ns in a 1.053 mm² core with DRC, LVS and antenna
-checks at 0; it is not yet fully signed off, because every run still reports
-max-slew violations (`results/asic/sa_array_S8_0d8ca14_15ns_io30.json`;
+**Summary.** The full accelerator (`sa_top`, S = 8) reaches 92.89 MHz in
+nextpnr's timing analysis for an ECP5 LFE5U-85F, using 64 MULT18X18D DSPs, one per PE
+(`results/synth/sa_top_S8_ebfc542.json`). The 8 × 8 array alone (`sa_array`, without
+buffers, DMA or controller) places and routes on SKY130 at 15 ns in a 1.053 mm²
+core with DRC, LVS and antenna checks at 0. It is not signed off: that run has
+12,787 max-slew violations, and every other run has some too (`results/asic/sa_array_S8_0d8ca14_15ns_io30.json`;
 details and the next step below).
 
 ## FPGA cost (Yosys + nextpnr-ecp5, LFE5U-85F, speed grade 6)

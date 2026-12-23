@@ -412,7 +412,7 @@ what was simulated.
 | Accumulator read-modify-write hazards | Spec the port timing first; directed back-to-back tests |
 | Simulation too slow for big shapes | Verilator; reduced repeats; record exactly what ran |
 | LibreLane slow or failing on the full array | Run a PE row or S = 4; report what was run |
-| Toolchain drift in cloud sessions | `make check` enforces versions; OSS CAD Suite pinned via `OSS_CAD_VERSION` if needed |
+| Toolchain drift between machines | `make check` enforces versions; OSS CAD Suite pinned via `OSS_CAD_VERSION` if needed |
 | Utilization looks poor | Explain it with the roofline and SCALE-Sim; that analysis is the point |
 
 ## 14. Concepts this design exercises
