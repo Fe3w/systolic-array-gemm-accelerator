@@ -11,6 +11,11 @@ SysArray takes an int8 matrix multiply of any size (M × N × K) and:
 3. **runs** it on the SystemVerilog design in simulation, and checks the
    result bit for bit against NumPy and the cycle count against the prediction.
 
+<p align="center"><a href="https://abhishek--singh.pages.dev/projects/systolic-array-accelerator/#animation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/array-dark.webp"><img src="docs/img/array.webp" width="560" alt="A 4 by 4 systolic array, cycle by cycle: weights stay in the cells, inputs move right, each row one cycle later, sums move down, and 16 results are ready after 16 cycles"></picture></a></p>
+<p align="center"><sub>A 4 × 4 array with small numbers and the timing of <code>rtl/array/sa_array.sv</code>.
+<a href="https://abhishek--singh.pages.dev/projects/systolic-array-accelerator/#animation">Project page with the running animation</a> ·
+<a href="docs/img/tile_s4.gif">Recording from the RTL simulation</a></sub></p>
+
 <a href="docs/img/flow.svg"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="docs/img/flow-tall-dark.svg"><source media="(max-width: 700px)" srcset="docs/img/flow-tall.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/img/flow-dark.svg"><img src="docs/img/flow.svg" width="100%" alt="The compiler turns a matrix multiply into commands. The SystemVerilog design runs them in simulation. The result is compared bit for bit with NumPy, and the cycle count with the prediction of the cycle model."></picture></a>
 
 ## Results
@@ -128,10 +133,7 @@ More detail: [Performance deep dive](docs/PERFORMANCE.md)
 
 ## How data moves through the array
 
-<p align="center"><a href="https://abhishek--singh.pages.dev/projects/systolic-array-accelerator/#animation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/array-dark.webp"><img src="docs/img/array.webp" width="560" alt="A 4 by 4 systolic array, cycle by cycle: weights stay in the cells, inputs move right, each row one cycle later, sums move down, and 16 results are ready after 16 cycles"></picture></a></p>
-<p align="center"><sub>A 4 × 4 array with small numbers and the timing of <code>rtl/array/sa_array.sv</code>.
-<a href="https://abhishek--singh.pages.dev/projects/systolic-array-accelerator/#animation">Project page with the running animation</a> ·
-<a href="docs/img/tile_s4.gif">Recording from the RTL simulation</a></sub></p>
+The animation at the top of this page shows this cycle by cycle.
 
 Each input row enters one cycle later than the row above it (the *skew*), so
 every number meets the right partial sum at the right time. A finished row of
