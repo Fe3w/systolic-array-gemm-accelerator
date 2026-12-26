@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 584" width="1240" height="584" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title id="t">From a matrix multiply to a checked result</title>
+<desc id="d">The compiler turns a matrix multiply into commands. The SystemVerilog design runs them in simulation. The result is compared bit for bit with NumPy, and the cycle count with the prediction of the cycle model.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#b6bcc6"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#f3f4f6"/></marker></defs>
+<rect width="1240" height="584" fill="#121315"/>
+<text x="24" y="40" font-size="24" font-weight="700" fill="#f3f4f6">From a matrix multiply to a checked result</text>
+<text x="24" y="65" font-size="17" fill="#b6bcc6">Benchmark runs are compared twice: the numbers with NumPy, the cycles with the prediction</text>
+<polyline points="250,160 342,160" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="568,160 660,160" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="886,160 978,160" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="143,220 143,328" fill="none" stroke="#b6bcc6" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="455,226 455,330" fill="none" stroke="#b6bcc6" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="1097,220 1097,320" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="568,378 978,378" fill="none" stroke="#b6bcc6" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="143,428 143,470 1097,470 1097,436" fill="none" stroke="#b6bcc6" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M32 100H242Q250 100 250 108V212Q250 220 242 220H32Q24 220 24 212V108Q24 100 32 100Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="38" y="134.26" font-size="20" font-weight="700" fill="#f3f4f6">Matrix multiply</text>
+<text x="38" y="156.04" font-size="16.5" fill="#b6bcc6">int8, any M × N × K</text>
+<text x="38" y="177.04" font-size="17" fill="#f3f4f6">Gives the sizes and the</text>
+<text x="38" y="198.04" font-size="17" fill="#f3f4f6">data</text>
+<path d="M350 94H560Q568 94 568 102V218Q568 226 560 226H350Q342 226 342 218V102Q342 94 350 94Z" fill="#10292f" stroke="#5cc3dc" stroke-width="3"/>
+<text x="356" y="134.74" font-size="22" font-weight="700" fill="#f3f4f6">Tiling compiler</text>
+<text x="356" y="157.04" font-size="16.5" fill="#b6bcc6">Python</text>
+<text x="356" y="178.04" font-size="17" fill="#f3f4f6">Writes load, compute and</text>
+<text x="356" y="199.04" font-size="17" fill="#f3f4f6">store commands</text>
+<path d="M668 94H878Q886 94 886 102V218Q886 226 878 226H668Q660 226 660 218V102Q660 94 668 94Z" fill="#10292f" stroke="#5cc3dc" stroke-width="3"/>
+<text x="674" y="134.74" font-size="22" font-weight="700" fill="#f3f4f6">SysArray design</text>
+<text x="674" y="157.04" font-size="16.5" fill="#b6bcc6">SystemVerilog, Verilator</text>
+<text x="674" y="178.04" font-size="17" fill="#f3f4f6">Computes C and counts</text>
+<text x="674" y="199.04" font-size="17" fill="#f3f4f6">its cycles</text>
+<path d="M986 100H1196Q1204 100 1204 108V212Q1204 220 1196 220H986Q978 220 978 212V108Q978 100 986 100Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="992" y="144.76" font-size="20" font-weight="700" fill="#f3f4f6">Result</text>
+<text x="992" y="166.54" font-size="16.5" fill="#b6bcc6">int32 matrix, counters</text>
+<text x="992" y="187.54" font-size="17" fill="#f3f4f6">Holds C and the cycles</text>
+<path d="M32 328H242Q250 328 250 336V420Q250 428 242 428H32Q24 428 24 420V336Q24 328 32 328Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="38" y="352.26" font-size="20" font-weight="700" fill="#f3f4f6">NumPy reference</text>
+<text x="38" y="374.04" font-size="16.5" fill="#b6bcc6">Python</text>
+<text x="38" y="395.04" font-size="17" fill="#f3f4f6">Computes the right</text>
+<text x="38" y="416.04" font-size="17" fill="#f3f4f6">answer</text>
+<path d="M350 330H560Q568 330 568 338V418Q568 426 560 426H350Q342 426 342 418V338Q342 330 350 330Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="356" y="362.76" font-size="20" font-weight="700" fill="#f3f4f6">Cycle model</text>
+<text x="356" y="384.54" font-size="16.5" fill="#b6bcc6">Python</text>
+<text x="356" y="405.54" font-size="17" fill="#f3f4f6">Predicts the cycles</text>
+<path d="M1004 320H1178L1204 378.0L1178 436H1004L978 378.0Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="1008" y="352.26" font-size="20" font-weight="700" fill="#f3f4f6">Both equal?</text>
+<text x="1008" y="374.04" font-size="16.5" fill="#b6bcc6">cocotb, pytest</text>
+<text x="1008" y="395.04" font-size="17" fill="#f3f4f6">Bit for bit, cycle for</text>
+<text x="1008" y="416.04" font-size="17" fill="#f3f4f6">cycle</text>
+<text x="296" y="149" font-size="17" font-weight="700" fill="#f3f4f6" text-anchor="middle">1. shape</text>
+<text x="614" y="149" font-size="15" font-weight="700" fill="#f3f4f6" text-anchor="middle">2. program</text>
+<text x="932" y="149" font-size="17" font-weight="700" fill="#f3f4f6" text-anchor="middle">5. run</text>
+<text x="156" y="280" font-size="17" font-weight="700" fill="#f3f4f6">3. A and B</text>
+<text x="468" y="280" font-size="17" font-weight="700" fill="#f3f4f6">4. commands</text>
+<text x="1110" y="275" font-size="17" font-weight="700" fill="#f3f4f6">6. measured</text>
+<text x="779" y="367" font-size="17" font-weight="700" fill="#f3f4f6" text-anchor="middle">7. predicted cycles</text>
+<text x="620" y="459" font-size="17" font-weight="700" fill="#f3f4f6" text-anchor="middle">8. expected C</text>
+<rect x="24" y="496" width="26" height="18" rx="3" fill="#10292f" stroke="#5cc3dc" stroke-width="3"/>
+<text x="58" y="510" font-size="16.5" fill="#b6bcc6">Coloured border: core component</text>
+<path d="M337.73429687500004 496H349.73429687500004L356.73429687500004 505L349.73429687500004 514H337.73429687500004L330.73429687500004 505Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="364.734" y="510" font-size="16.5" fill="#b6bcc6">Check</text>
+<rect x="437.50406250000003" y="497" width="26" height="16" rx="3" fill="#121315" stroke="#8b93a1" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="471.504" y="510" font-size="16.5" fill="#b6bcc6">Dashed: made by others</text>
+<path d="M677.2754296875 505H703.2754296875" stroke="#f3f4f6" stroke-width="3"/>
+<text x="711.275" y="510" font-size="16.5" fill="#b6bcc6">Thick line: main path</text>
+<text x="24" y="540" font-size="16.5" fill="#b6bcc6">Recorded: 1,000 of 1,000 random multiplies equal to NumPy, 16 of 16 benchmark runs equal to the prediction. The memory in the simulation never stalls in the</text>
+<text x="24" y="562" font-size="16.5" fill="#b6bcc6">benchmark runs.</text>
+</svg>

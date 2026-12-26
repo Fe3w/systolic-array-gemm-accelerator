@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 984" width="1250" height="984" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title id="t">SysArray: an 8 × 8 int8 systolic array with its own compiler</title>
+<desc id="d">A Python compiler sends load, compute and store commands to a controller. The controller starts the DMA and the array. The DMA loads weights and inputs from memory into two buffers, the 64 processing elements multiply and add, an accumulator collects int32 sums, and the DMA stores the result.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#111827"/></marker></defs>
+<rect width="1250" height="984" fill="#ffffff"/>
+<text x="24" y="40" font-size="24" font-weight="700" fill="#111827">SysArray: an 8 × 8 int8 systolic array with its own compiler</text>
+<text x="24" y="65" font-size="17" fill="#4b5563">Runs as SystemVerilog in simulation (Verilator, cocotb). FPGA and ASIC numbers are tool estimates</text>
+<rect x="340" y="78" width="894" height="604" rx="10" fill="#fafcfd" stroke="#8bb8c4" stroke-width="1.4"/>
+<text x="354" y="101" font-size="17" font-weight="700" fill="#07485a">SystemVerilog design (sa_top)</text>
+<polyline points="224,203 364,203" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="467,266 467,350" fill="none" stroke="#4b5563" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="530,140 530,118 1109,118 1109,140" fill="none" stroke="#4b5563" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="224,385 364,385" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="364,435 224,435" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="570,375 630,375 630,190 712,190" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="570,425 712,425" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="902,190 1002,190" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="902,408 1002,408" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="1002,610 902,610" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="712,610 467,610 467,466" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<path d="M28 140H216Q224 140 224 148V258Q224 266 216 266H28Q20 266 20 258V148Q20 140 28 140Z" fill="#e6f3f6" stroke="#0b6e87" stroke-width="3"/>
+<text x="34" y="177.74" font-size="22" font-weight="700" fill="#111827">Tiling compiler</text>
+<text x="34" y="200.04" font-size="16.5" fill="#4b5563">Python</text>
+<text x="34" y="221.04" font-size="17" fill="#111827">Splits any multiply into</text>
+<text x="34" y="242.04" font-size="17" fill="#111827">4 kinds of command</text>
+<path d="M20 359Q122.0 341 224 359V461Q122.0 473 20 461Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="34" y="396.76" font-size="20" font-weight="700" fill="#111827">Memory</text>
+<text x="34" y="418.54" font-size="16.5" fill="#4b5563">8 bytes per cycle</text>
+<text x="34" y="439.54" font-size="17" fill="#111827">Holds A, B and C</text>
+<path d="M372 140H562Q570 140 570 148V258Q570 266 562 266H372Q364 266 364 258V148Q364 140 372 140Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="378" y="177.26" font-size="20" font-weight="700" fill="#111827">Controller</text>
+<text x="378" y="199.04" font-size="16.5" fill="#4b5563">4 commands</text>
+<text x="378" y="220.04" font-size="17" fill="#111827">Runs load and compute</text>
+<text x="378" y="241.04" font-size="17" fill="#111827">at the same time</text>
+<path d="M372 350H562Q570 350 570 358V458Q570 466 562 466H372Q364 466 364 458V358Q364 350 372 350Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="378" y="392.76" font-size="20" font-weight="700" fill="#111827">DMA</text>
+<text x="378" y="414.54" font-size="16.5" fill="#4b5563">valid/ready</text>
+<text x="378" y="435.54" font-size="17" fill="#111827">Moves data in and out</text>
+<circle cx="548" cy="352" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="548" y="357.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<path d="M712 149Q807.0 131 902 149V235Q807.0 247 712 235Z" fill="#ffffff" stroke="#6b7280" stroke-width="1.4"/>
+<text x="726" y="189.02" font-size="19" font-weight="700" fill="#111827">Weight buffer</text>
+<text x="726" y="210.54" font-size="16.5" fill="#4b5563">8 × 8 int8</text>
+<path d="M712 359Q807.0 341 902 359V461Q807.0 473 712 461Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="726" y="396.76" font-size="20" font-weight="700" fill="#111827">Input buffer</text>
+<text x="726" y="418.54" font-size="16.5" fill="#4b5563">2 × 128 rows, int8</text>
+<text x="726" y="439.54" font-size="17" fill="#111827">Two halves take turns</text>
+<circle cx="880" cy="352" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="880" y="357.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<path d="M712 569Q807.0 551 902 569V655Q807.0 667 712 655Z" fill="#ffffff" stroke="#6b7280" stroke-width="1.4"/>
+<text x="726" y="609.02" font-size="19" font-weight="700" fill="#111827">Accumulator</text>
+<text x="726" y="630.54" font-size="16.5" fill="#4b5563">256 rows, int32</text>
+<circle cx="880" cy="562" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="880" y="567.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<path d="M1010 140H1208Q1216 140 1216 148V652Q1216 660 1208 660H1010Q1002 660 1002 652V148Q1002 140 1010 140Z" fill="#e6f3f6" stroke="#0b6e87" stroke-width="3"/>
+<text x="1016" y="259.74" font-size="22" font-weight="700" fill="#111827">8 × 8 array</text>
+<text x="1016" y="282.04" font-size="16.5" fill="#4b5563">multiply-add units</text>
+<text x="1016" y="303.04" font-size="17" fill="#111827">Weights stay, inputs flow</text>
+<text x="1016" y="324.04" font-size="17" fill="#111827">right, sums flow down</text>
+<circle cx="1194" cy="142" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="1194" y="147.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="1020.0" y="440.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1042.6" y="440.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1065.2" y="440.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1087.8" y="440.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1110.4" y="440.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1133.0" y="440.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1155.6" y="440.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1178.2" y="440.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1020.0" y="464.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1042.6" y="464.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1065.2" y="464.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1087.8" y="464.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1110.4" y="464.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1133.0" y="464.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1155.6" y="464.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1178.2" y="464.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1020.0" y="488.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1042.6" y="488.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1065.2" y="488.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1087.8" y="488.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1110.4" y="488.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1133.0" y="488.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1155.6" y="488.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1178.2" y="488.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1020.0" y="512.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1042.6" y="512.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1065.2" y="512.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1087.8" y="512.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1110.4" y="512.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1133.0" y="512.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1155.6" y="512.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1178.2" y="512.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1020.0" y="536.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1042.6" y="536.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1065.2" y="536.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1087.8" y="536.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1110.4" y="536.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1133.0" y="536.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1155.6" y="536.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1178.2" y="536.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1020.0" y="560.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1042.6" y="560.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1065.2" y="560.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1087.8" y="560.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1110.4" y="560.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1133.0" y="560.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1155.6" y="560.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1178.2" y="560.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1020.0" y="584.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1042.6" y="584.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1065.2" y="584.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1087.8" y="584.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1110.4" y="584.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1133.0" y="584.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1155.6" y="584.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1178.2" y="584.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1020.0" y="608.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1042.6" y="608.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1065.2" y="608.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1087.8" y="608.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1110.4" y="608.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1133.0" y="608.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1155.6" y="608.0" width="18" height="18" rx="2" fill="#0b6e87"/><rect x="1178.2" y="608.0" width="18" height="18" rx="2" fill="#0b6e87"/>
+<text x="280" y="192" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">1. commands</text>
+<text x="480" y="300" font-size="17" font-weight="700" fill="#111827">2. start</text>
+<text x="820" y="109" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">5. start</text>
+<text x="282" y="374" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">3. A, B</text>
+<text x="282" y="457" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">9. result C</text>
+<text x="643" y="290" font-size="17" font-weight="700" fill="#111827">4. weights</text>
+<text x="641" y="414" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">4. inputs</text>
+<text x="952" y="179" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">6. weights</text>
+<text x="952" y="397" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">6. inputs</text>
+<text x="952" y="599" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">7. sums</text>
+<text x="590" y="599" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">8. results</text>
+<text x="590" y="632" font-size="16" fill="#4b5563" text-anchor="middle">int32</text>
+<rect x="24" y="700" width="26" height="18" rx="3" fill="#e6f3f6" stroke="#0b6e87" stroke-width="3"/>
+<text x="58" y="714" font-size="16.5" fill="#4b5563">Coloured border: core component</text>
+<path d="M330.73429687500004 704Q343.73429687500004 696 356.73429687500004 704V715Q343.73429687500004 721 330.73429687500004 715Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="364.734" y="714" font-size="16.5" fill="#4b5563">Store</text>
+<rect x="430.17316406250006" y="701" width="26" height="16" rx="3" fill="#fff" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="464.173" y="714" font-size="16.5" fill="#4b5563">Dashed: simulated by the testbench</text>
+<circle cx="765.50125" cy="709" r="11" fill="#111827"/><text x="765.501" y="714" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="786.501" y="714" font-size="16.5" fill="#4b5563">Scaling bottleneck, explained below</text>
+<path d="M24 737H50" stroke="#111827" stroke-width="3"/>
+<text x="58" y="742" font-size="16.5" fill="#4b5563">Thick line: main path</text>
+<rect x="240.323046875" y="730" width="14" height="14" rx="2" fill="#0b6e87"/>
+<text x="269.323" y="742" font-size="16.5" fill="#4b5563">One square: one multiply-add unit</text>
+<circle cx="37" cy="771" r="11" fill="#111827"/><text x="37" y="776" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="58" y="776" font-size="17" fill="#111827">Clock and sign-off: the path from here to the store unit limits the core to 98.93 MHz (tool estimate). The placed array still has 12,787 slew violations. Would</text>
+<text x="58" y="798" font-size="17" fill="#111827">fix both before a larger array.</text>
+<circle cx="37" cy="823" r="11" fill="#111827"/><text x="37" y="828" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="58" y="828" font-size="17" fill="#111827">Memory port: 8 bytes a cycle, and BERT and ResNet-50 layers already reach 86 to 92% of it. A 16 × 16 array would need about 21 bytes a cycle.</text>
+<circle cx="37" cy="853" r="11" fill="#111827"/><text x="37" y="858" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="58" y="858" font-size="17" fill="#111827">Small matrices: a 64³ multiply uses 49% of the array. At 32 × 32 the cycle model predicts about 20%. Several small arrays would waste less than one big</text>
+<text x="58" y="880" font-size="17" fill="#111827">one.</text>
+<circle cx="37" cy="905" r="11" fill="#111827"/><text x="37" y="910" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="58" y="910" font-size="17" fill="#111827">Input buffer: its two halves raised utilization from 0.44 to 0.78 on a 256³ multiply. Larger arrays would need longer blocks, because filling and emptying take</text>
+<text x="58" y="932" font-size="17" fill="#111827">longer.</text>
+<text x="24" y="962" font-size="16.5" fill="#4b5563">Scaling exercise: design review for larger arrays. Nothing marked “would” is built.</text>
+</svg>
